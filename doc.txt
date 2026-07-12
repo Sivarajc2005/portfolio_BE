@@ -1,0 +1,104 @@
+curretly backend plan 
+
+we have read and edit think
+
+rule - 
+
+everyone can read my database ( my portfolio )
+
+-- url ( ../protfolio/sivarajc2005 )
+
+-- we made the portfolio name is unique like hear /sivarajc2005 is unique.
+
+Edit mode 
+
+-- only user with correct credential can able to edit the data.
+-- so we use the JWD for validating user actions
+-- then we do make the api calls for each validation like ,
+ Profile data (name, about, description), 
+ update profile photo,
+ Experience, 
+ projects ,
+ current actions
+
+
+-- this the base idea i have today from hear we start and move forward. 
+why i splitting update think. currently we are plan to make the minimal paylaod when we chage the particular part of data instial of moving chaing everythink sending in payload that the whole point 
+
+-- we plan to make the single pare portfolio its simple as of now later we move the updated one after developing the skeleton we plan further plans. 
+
+structure data 
+
+Portfolio
+
+tables
+- Profile
+- Experience
+- Project
+- Skill
+- Certificate
+- SocialLink
+- CurrentActivity
+
+profile -o to M -> Experience -> M to M -> Skill
+profile -o to M -> Project -> M to M -> skill
+profile -o to M -> certificates -> M to  M -> Skill
+profile -o to M -> social_links
+profile -o to o -> CurrentActivity
+
+
+profile table
+
+- id ('pk)
+- user_profile_name
+- user_name
+- user_sort_description
+- user_description
+- email
+- phone_number
+
+Experience table
+- id(pk)
+- profile_id(fk)
+- institution_name
+- study_specalist
+- from month/year
+- to month/year
+
+project table
+
+- id(pk)
+- profile_id(fk)
+- project_name
+- tech_stack (sort description)
+- description
+- on date month/year
+- project_link
+- aditional_link
+- thumbnail
+
+skill's
+- skill's
+
+certificates table
+
+- from_whom
+- cerificate_title
+- from_date
+- profile_id(fk)
+- id(pk)
+
+social_link's table
+
+- link 
+- category
+- profile_id(fk)
+- id(pk)
+
+current_activity table
+
+- lastupdate_date
+- description
+- title
+- profile_id(fk)
+_ id(pk)
